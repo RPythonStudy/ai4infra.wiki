@@ -22,15 +22,15 @@ sudo passwd bitwarden
 ```
 - 디렉토리 생성
 ```bash
-sudo mkdir /opt/bitwarden
+sudo mkdir /opt/ai4infra/bitwarden
 ```
 - permissions: breakglassadmin 접근이 필요하면 임시로 750으로 수정함.
 ```bash
-sudo chmod -R 700 /opt/bitwarden
+sudo chmod -R 700 /opt/ai4infra/bitwarden
 ```
 - owner
 ```bash
-sudo chown -R bitwarden:bitwarden /opt/bitwarden
+sudo chown -R bitwarden:bitwarden /opt/ai4infra/bitwarden
 ```
 ## 설치준비
 - bitwarden으로 계정변경
@@ -39,11 +39,21 @@ sudo su - bitwarden
 ```
 - 설치폴더로 이동
 ```bash
-cd /opt/bitwarden
+cd /opt/ai4infra/bitwarden
 ```
-- 설치파일 다운로드
+- 설치파일 다운로드 (이제는 불용)
 ```bash
 curl -Lso bitwarden.sh "https://func.bitwarden.com/api/dl/?app=self-host&platform=linux" && chmod 700 bitwarden.sh
+```
+- 설치파일 복사
+```
+sudo cp ~/projects/ai4infra/template/bitwarden/bitwarden.sh /opt/ai4infra/bitwarden/
+```
+```
+sudo chmod 700 /opt/ai4infra/bitwarden/bitwarden.sh
+```
+```
+sudo chown bitwarden:bitwarden /opt/ai4infra/bitwarden/bitwarden.sh
 ```
 
 ## 사용자계정 오버라이드
@@ -75,11 +85,11 @@ su - ben
 ```
 
 ```bash
-sudo cp ~/projects/security-infra/templates/bitwarden/docker-compose.override.yml /opt/bitwarden/bwdata/docker/
+sudo cp ~/projects/ai4infra/template/bitwarden/docker-compose.override.yml /opt/ai4infra/bitwarden/bwdata/docker/
 ```
 - 소유권 변경
 ```bash
-sudo chown bitwarden:bitwarden /opt/bitwarden/bwdata/docker/docker-compose.override.yml
+sudo chown bitwarden:bitwarden /opt/ai4infra/bitwarden/bwdata/docker/docker-compose.override.yml
 ```
 
 ## sudoers 등록
@@ -88,7 +98,7 @@ sudo visudo -f /etc/sudoers.d/bitwarden-docker
 ```
 - 아래의 코드 추가
 ```bash
-bitwarden ALL=(ALL) NOPASSWD: /usr/bin/docker, /opt/bitwarden/bitwarden.sh
+bitwarden ALL=(ALL) NOPASSWD: /usr/bin/docker, /opt/ai4infra/bitwarden/bitwarden.sh
 ```
 ## 설치
 
