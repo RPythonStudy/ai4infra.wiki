@@ -11,50 +11,14 @@
 ## Docker, Docker Compose 설치
 * 기존의 설치된 것을 사용
 
-## Bitwarden 사용자 및 디렉토리 생성
-- Bitwarden 사용자 생성
-```bash
-sudo adduser bitwarden
-```
-- 비밀번호 설정: 예를 들어서 mustchangePW1234*
-```bash
-sudo passwd bitwarden
-```
-- 디렉토리 생성
-```bash
-sudo mkdir /opt/ai4infra/bitwarden
-```
-- permissions: breakglassadmin 접근이 필요하면 임시로 750으로 수정함.
-```bash
-sudo chmod -R 700 /opt/ai4infra/bitwarden
-```
-- owner
-```bash
-sudo chown -R bitwarden:bitwarden /opt/ai4infra/bitwarden
-```
-## 설치준비
-- bitwarden으로 계정변경
-```bash
-sudo su - bitwarden
-```
-- 설치폴더로 이동
-```bash
-cd /opt/ai4infra/bitwarden
-```
-- 설치파일 다운로드 (이제는 불용)
-```bash
-curl -Lso bitwarden.sh "https://func.bitwarden.com/api/dl/?app=self-host&platform=linux" && chmod 700 bitwarden.sh
-```
-- 설치파일 복사
-```
-sudo cp ~/projects/ai4infra/template/bitwarden/bitwarden.sh /opt/ai4infra/bitwarden/
-```
-```
-sudo chmod 700 /opt/ai4infra/bitwarden/bitwarden.sh
-```
-```
-sudo chown bitwarden:bitwarden /opt/ai4infra/bitwarden/bitwarden.sh
-```
+## Bitwarden 자동설치 구현
+- Bitwarden 사용자 생성을 container_manager.py 모듈의 create_user 함수로 구현했습니다.
+- sudo 권한을 제한적으로 부여는 add_sudoer 함수로 구현했습니다.
+- 설치과정에서 기존 컨테이너의 중단은 제조사의 전용스크립트를 사용하지 않고 stop_contaner란 범용적인 자가함수로 구현했습니다.
+- 설치과정에서 backup_data 자가함수로 백업하도록 하였습니다.
+- 설치과정에서 copy_template 자가함수로 디렉토리 생성은 -p 옵션을, 복사 시에는 -an 옵션을 사용하였습니다.
+- 설치과정에서 install 명령은 제조사의 전용 스크립트를 사용하였습니다. 이 과정은 자동화를 구헌하지 못했기 때문에 사용자가 매뉴얼로 진행토록 했습니다.
+- 설치과정에서 컨테이너들을 시작하는 명령은  제조사의 전용 스크립트를 사용하였습니다. 이 과정은 자동화를 구헌하지 못했기 때문에 사용자가 매뉴얼로 진행토록 했습니다.
 
 ## 사용자계정 오버라이드
 - 컨테이너의 birwarden의 소유가 root로 설정되어 있으므로 보안을 위해 로컬 bitwarden uid/gid와 일치시켜 소유권한을 축소해야 함   
@@ -79,47 +43,12 @@ services:
   attachments:
     user: "1001:1001"
 ```
-- 개발자 계정에서 복사: bitwarden이 아직 sudoers에 등록되지 않은 상태
-```bash
-su - ben
-```
+- 위 내용은 copy_template 구현할 때에 같이 되어 있음
 
-```bash
-sudo cp ~/projects/ai4infra/template/bitwarden/docker-compose.override.yml /opt/ai4infra/bitwarden/bwdata/docker/
-```
-- 소유권 변경
-```bash
-sudo chown bitwarden:bitwarden /opt/ai4infra/bitwarden/bwdata/docker/docker-compose.override.yml
-```
+## 실행 후 주의 사항
+- bitwarden-admin 컨테이너가 약 2분 후 unhealthy로 변경됨.
+- 이는 폴더의 소유권이 제대로 설정한 후 사라짐
 
-## sudoers 등록
-```bash
-sudo visudo -f /etc/sudoers.d/bitwarden-docker
-```
-- 아래의 코드 추가
-```bash
-bitwarden ALL=(ALL) NOPASSWD: /usr/bin/docker, /opt/ai4infra/bitwarden/bitwarden.sh
-```
-## 설치
-
-- 자동스크립트로 설치
-```bash
-sudo ./bitwarden.sh install
-```
-> - database name: 기본값인 vault는 이 프로젝트에서는 다른 컨테이너 이름이므로 bitwarden_db를 입력
-> - installation id & key
-> https://bitwarden.com/host/에서 발급받아 사용   
-> 입력하라는 email은 아무거나 가능  
-
-```bash
-sudo ./bitwarden.sh start
-```
-- 경고문이 나오지만 sudoers로 실행하면 나타나는 정상적인 경고문
-## 소유권확인
-```bash
-sudo docker exec -it bitwarden-web sh
-```
-- shell 진입 후 id 명령으로 확인
 
 # CLI
 
