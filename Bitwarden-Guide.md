@@ -44,10 +44,12 @@ services:
     user: "1001:1001"
 ```
 - 위 내용은 copy_template 구현할 때에 같이 되어 있음
+- 그런데 install 과정에서 bwdata 폴더가 있으면 기존설치가 판단하기 때문에 이에 대한 보완이 필요
+- 다소 직관적이지 않기는 하지만 install_bitwarden에서 bwdata폴더를 임시폴더로 변경한후 install이 완료 된 후 병합하도록 구현함.
 
 ## 실행 후 주의 사항
 - bitwarden-admin 컨테이너가 약 2분 후 unhealthy로 변경됨.
-- 이는 폴더의 소유권이 제대로 설정한 후 사라짐
+- 이는 폴더의 소유권이 제대로 설정치 못한 오류 때문이며 수정한 후 사라짐
 
 
 # CLI
