@@ -1,5 +1,5 @@
 <!-- 목적: AI4INFRA에서 각 서비스 설치과정 설명 -->
-<!-- 2025-10-08 작성 (BenKorea) -->
+<!-- 2025-11-13 작성 (BenKorea) -->
 
 > 이 문서는 저자가 AI4INFRA의 인프라로써 vault를 docker containder로 설치하는 방법을 정리한 것입니다. 
 
@@ -8,11 +8,21 @@
 를 구할 수 있는 공식 사이트는 아래와 같음.
 https://hub.docker.com/r/hashicorp/vault
 
+# 진행상황
+- 다른 서비스들처럼 template/<service명>/에 docker-compose.yml 방식으로 설정
+- {PROJECT_ROOT}/config/service명.yml에 필요한 컨테이너용 환경변수 설정
+- {PROJECT_ROOT}/scripts/ai4infra/ai4infra-cli.py에 서비스별로 인자를 전달하거나 all을 전달하도록 구현
+- --reset 옵션으로 기존 데이터 삭제 후 설치 가능하도록 구현
+
 
 
 # 시행착오
 - docker 컨테이너의 vault uid/gid 100:100 변경이 되지 않고, host의ㅣuid 100은 시스템에서 사용하고 있어 Bitwarden 처럼 별도 계정을 만들지 않고 소유를 100:100으로 부여하여 진행
-- `VAULT_LOCAL_CONFIG`와 다른 설정에서 listener를 중복으로 설저앟면 8200이 점유되어 오류발생
+- `VAULT_LOCAL_CONFIG`와 다른 설정에서 listener를 중복으로 설정하면 8200이 점유되어 오류발생
+
+
+
+
 
 # CLI
 > auto unseal 기능 구현에 필요   
