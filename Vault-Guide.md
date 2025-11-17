@@ -38,30 +38,16 @@ https://developer.hashicorp.com/vault/install?product=vault
 - 패키지 서명키(GPG key)를 다운로드
 ```bash
 wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+```
+- 위 명령뒤에 ben 권한 요청이 뜨면 비밀번호 입력
+```bash
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+```
+```
 sudo apt update && sudo apt install vault
 ```
-- 그러나 먹통이 되어 진행되지 않으므로 아래의 폴더를 만들고
-```bash
-sudo mkdir -p /usr/local/src/vault
-```
-- 설치파일을 저장한다.
-```bash
-sudo mv ~/vault_1.20.0_linux_amd64.zip /usr/local/src/vault/
-```
-해당폴더로 이동
-```bash
-cd /usr/local/src/vault/
-```
-압축해제
-```bash
-sudo unzip vault_1.20.0_linux_amd64.zip
-```
-바이너리를 시스템경로로 이동 설치
-```bash
-sudo mv vault /usr/local/bin/
-```
-검증
+- 진행될 때, Vault TLS key and self-signed certificate...
+- 검증
 ```bahs
 vault --version
 ```
@@ -82,7 +68,7 @@ uid:gid 1003:1003
 ## auto-unseal
 > - bitwarden/vault server들이 도커로 구동된 상태에서      
 > - init -> unseal 키를 bitwarden에 입력하는 것은 수동
-> - usb 마운트과정은 태스트가 되었으니 개발 단계에서는 /mnt/usb/암호화키를 저장하여 모사   
+> - usb 마운트과정은 테스트가 되었으니 개발 단계에서는 /mnt/usb/암호화키를 저장하여 모사   
 > - 만약 vault가 unseal 상태라면 auto-unseal.py로 unseal 가능      
 
 ## 가명화키 저장

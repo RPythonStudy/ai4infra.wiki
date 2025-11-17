@@ -55,15 +55,20 @@ services:
 # CLI
 
 > 설치는 sudo로 운영은 bitwarden 계정으로
+- Linux 용 설치파일 다운로드 (snap은 systemd 필요하여 패스)
+https://bitwarden.com/help/cli/#tab-native-executable-bI3gMs3A3z4pl0fwvRie9
+- 다운로드 후 /usr/local/bin/bw 로 복사
+```bash
+sudo chmod +x /usr/local/bin/bw
+```
+- 처음에 오류처럼 보이지만 두번 째 bw --version 명령부터 정상동작
+
 
 ## 설치확인
 ```bash
 bw --version
 ```
-## snap 전역설치
-```bash
-sudo snap install bw
-```
+
 ## 연결설정
 ```bash
 bw config server https://localhost

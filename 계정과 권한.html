@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>quarto-input1872bcd0619f4424</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="계정과 권한_files/libs/clipboard/clipboard.min.js"></script>
+<script src="계정과 권한_files/libs/quarto-html/quarto.js"></script>
+<script src="계정과 권한_files/libs/quarto-html/popper.min.js"></script>
+<script src="계정과 권한_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="계정과 권한_files/libs/quarto-html/anchor.min.js"></script>
+<link href="계정과 권한_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="계정과 권한_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="계정과 권한_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="계정과 권한_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="계정과 권한_files/libs/bootstrap/bootstrap-545e095a3786c7f482309b49b4424651.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="조직예시" class="level1">
+<h1>조직예시</h1>
+<p>방사선의학데이터AI연구부 - 가명화/보안관리팀 - 의료정보팀 - AI연구팀 이란 조직이 있다고 가정하였습니다.</p>
+</section>
+<section id="운영서버의-계정" class="level1">
+<h1>운영서버의 계정</h1>
+<section id="비상계정-생성" class="level2">
+<h2 class="anchored" data-anchor-id="비상계정-생성">비상계정 생성</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> adduser <span class="at">--disabled-password</span> <span class="at">--gecos</span> <span class="st">"Break-glass emergency admin"</span> breakglassadmin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>프로젝트에 관련된 모든 계정의 gid에 추가</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> usermod <span class="at">-aG</span> bitwarden breakglassadmin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li><p>권한은 폴더는 750 파일은 740으로 폴더는 실행권한을 주고 파일은 실행권한을 주지 않도록</p></li>
+<li><p>비상시에 sudo로 비밀번호를 생성하여 사용 및 사용 후 비밀번호 폐기. 로그 남기기</p></li>
+</ul>
+</section>
+</section>
+<section id="역할계정권한비밀번호-정책" class="level1">
+<h1>역할/계정/권한/비밀번호 정책</h1>
+<ul>
+<li>위에서 언급된 가상의 부서원들에게 아래의 표와 같이 가상으로 계정을 부여해 보았습니다.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 10%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 4%">
+<col style="width: 5%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>직함</th>
+<th>이름</th>
+<th>ID</th>
+<th>이메일</th>
+<th>Vault</th>
+<th>Bitwarden</th>
+<th>LDAP</th>
+<th>Keycloak</th>
+<th>PACS</th>
+<th>DB</th>
+<th>ELK</th>
+<th>Infra</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>방사선의학데이터 AI연구 센터장</td>
+<td>김책임</td>
+<td>leader</td>
+<td>leader@ai4rm</td>
+<td>Separate,비상관리자</td>
+<td>Opt,비상관리자</td>
+<td>LDAP,일반</td>
+<td>LDAP,비상관리자</td>
+<td>LDAP,비상관리자</td>
+<td>Opt,비상관리자</td>
+<td>LDAP,비상관리자</td>
+<td>LDAP,비상관리자</td>
+<td>총괄 책임자, Break-glass, <strong>Vault 언실키 관리자</strong></td>
+</tr>
+<tr class="even">
+<td>가명화 팀장</td>
+<td>이가명</td>
+<td>pseudo</td>
+<td>pseudo@ai4rm</td>
+<td>Separate,관리자</td>
+<td>Separate,관리자</td>
+<td>LDAP,일반</td>
+<td>Separate,관리자</td>
+<td>LDAP,관리자</td>
+<td>Separate,관리자</td>
+<td>LDAP,관리자</td>
+<td>LDAP,관리자</td>
+<td>Vault 최고관리자, <strong>Vault 언실키 관리자</strong></td>
+</tr>
+<tr class="odd">
+<td>가명화 팀원</td>
+<td>박보안</td>
+<td>security</td>
+<td>security@ai4rm</td>
+<td>Separate,운영자</td>
+<td>Separate,운영자</td>
+<td>LDAP,일반</td>
+<td>Separate,운영자</td>
+<td>LDAP,운영자</td>
+<td>Separate,운영자</td>
+<td>LDAP,운영자</td>
+<td>LDAP,운영자</td>
+<td>보안담당, <strong>Vault 언실키 관리자</strong></td>
+</tr>
+<tr class="even">
+<td>서버 담당</td>
+<td>최서버</td>
+<td>infra</td>
+<td>infra@ai4rm</td>
+<td>Separate,운영자</td>
+<td>Separate,운영자</td>
+<td>LDAP,일반</td>
+<td>Separate,운영자</td>
+<td>LDAP,운영자</td>
+<td>Separate,운영자</td>
+<td>LDAP,운영자</td>
+<td>LDAP,운영자</td>
+<td>서버/인프라 운영, <strong>Vault 언실키 관리자</strong></td>
+</tr>
+<tr class="odd">
+<td>의료정보팀장</td>
+<td>한정보</td>
+<td>emr</td>
+<td>emr@ai4rm</td>
+<td>None,없음</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>EMR/임상DB/정보관리자</td>
+</tr>
+<tr class="even">
+<td>AI연구팀장</td>
+<td>유AI</td>
+<td>ai</td>
+<td>ai@ai4rm</td>
+<td>None,없음</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>AI연구팀 총괄, 연구플랫폼 운영자</td>
+</tr>
+<tr class="odd">
+<td>데이터정형화 AI연구원</td>
+<td>문에이</td>
+<td>struct</td>
+<td>struct@ai4rm</td>
+<td>None,없음</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>AI/ML 연구, 데이터 전처리</td>
+</tr>
+<tr class="even">
+<td>선량영상품질 AI연구원</td>
+<td>장앱</td>
+<td>dosequaility</td>
+<td>dosequality@ai4rm</td>
+<td>None,없음</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>연구 앱/웹 개발</td>
+</tr>
+<tr class="odd">
+<td>DRB 멤버</td>
+<td>심DRB</td>
+<td>drb</td>
+<td>drb@gmail.com</td>
+<td>Separate,비상관리자</td>
+<td>Opt,비상관리자</td>
+<td>LDAP,일반</td>
+<td>LDAP,비상관리자</td>
+<td>LDAP,비상관리자</td>
+<td>Opt,비상관리자</td>
+<td>LDAP,비상관리자</td>
+<td>LDAP,비상관리자</td>
+<td>DRB/감사접근, Unseal 분산, 외부감사,, <strong>Vault 언실키 관리자</strong></td>
+</tr>
+<tr class="even">
+<td>연구책임자/연구원</td>
+<td>researcherXX</td>
+<td>researcherXX</td>
+<td>researcherXX@r.python.study</td>
+<td>None,없음</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>None,없음</td>
+<td>LDAP,일반</td>
+<td>LDAP,일반</td>
+<td>IRB 승인 연구자별 계정, 서비스 접근</td>
+</tr>
+</tbody>
+</table>
+<section id="가상의-비밀번호-부여정책은-다음과-같습니다." class="level3">
+<h3 class="anchored" data-anchor-id="가상의-비밀번호-부여정책은-다음과-같습니다.">가상의 비밀번호 부여정책은 다음과 같습니다.</h3>
+<ul>
+<li>LDAP 연동 서비스: [ID]_ldap 비밀번호로 모든 서비스 공통 사용</li>
+<li>별도 보안이 필요한 서비스: 예) Vault → [ID]_vault, Bitwarden → [ID]_bitwarden, DB → [ID]_db 등</li>
+<li>opt는 별도 보안이 필요하므로 Bitwarden → [ID]_bitwarden</li>
+</ul>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
