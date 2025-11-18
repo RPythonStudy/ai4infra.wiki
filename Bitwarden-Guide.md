@@ -54,8 +54,7 @@ services:
 
 # CLI
 
-> 설치는 sudo로 운영은 bitwarden 계정으로
-- Linux 용 설치파일 다운로드 (snap은 systemd 필요하여 패스)
+> Linux 용 설치파일 다운로드 (snap은 systemd 필요하여 패스)
 https://bitwarden.com/help/cli/#tab-native-executable-bI3gMs3A3z4pl0fwvRie9
 - 다운로드 후 /usr/local/bin/bw 로 복사
 ```bash
@@ -68,6 +67,8 @@ sudo chmod +x /usr/local/bin/bw
 ```bash
 bw --version
 ```
+
+## 이후 아래는 확인 요함 '25.11.17
 
 ## 연결설정
 ```bash
