@@ -16,22 +16,5 @@ Root CA는 rootCA.key로 CSR의 해시값을 서명하여
 이를 통해 서버의 신원을 확인하고 안전한 TLS 연결을 수립합니다.
 
 
-# 개요
-AI4INFRA에서 Vault 프로덕션 모드 운영을 위한 SSL/TLS 인증서 관리 가이드입니다.
-
-# 자체서명 인증서 생성
-가장 초보적인 단계로 WSL2 시스템에 설치된 openSSL을 사용하도록 아래와 같이 설정했습니다.
-```
-    cmd = [
-        'sudo', 'openssl', 'req', '-x509', '-nodes',
-        '-newkey', 'rsa:2048',
-        '-keyout', str(key_file),
-        '-out', str(cert_file),
-        '-days', str(days),
-        '-subj', f'/CN={service}',
-        '-addext', f'subjectAltName = {san}'
-    ]
-```
-이렇게 만들어진 키로도 vault production mode가 오류 없이 진행됩니다.
 
 
