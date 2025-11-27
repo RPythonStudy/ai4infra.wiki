@@ -1,12 +1,29 @@
 <!-- 목적: AI4INFRA에서 각 서비스 설치과정 설명 -->
 <!-- 2025-11-13 작성 (BenKorea) -->
 
-> 이 문서는 저자가 AI4INFRA의 인프라로써 vault를 docker containder로 설치하는 방법을 정리한 것입니다. 
-
+> 이 문서는 저자가 AI4INFRA의 인프라로써 vault를 docker로 설치하는 방법을 정리한 것입니다.    
+> 이 프로젝트에세는 docker-compose.yml에 가용한 컨테이너 서버의 공식적인 환경변수를 설정하고, 또한 .env파일로 대체할 수 있는 변수들을 정의하는 방식으로 진행하였습니다.   
+> 이를 통해서 각 서비스의 설정을 하드코딩하지 않고 프로젝트 .env와 config/<service_name>.yml의 설정을 가져와 컴포즈 .env를 거쳐서 설정하도록 한 것입니다.
 
 # 도커 이미지
 를 구할 수 있는 공식 사이트는 아래와 같음.
 https://hub.docker.com/r/hashicorp/vault
+
+# Vault image 공시적인 환경변수
+- VAULT_ADDR: https://0.0.0.0:8200
+- VAULT_API_ADDR: https://vault:8200
+
+# docker-compose.yml 대체변수
+- PORT: 8200
+
+
+# health check
+- vault container는 별도의 health check endpoint를 제공하지 않음
+- vault cli를 통해 상태 확인 가능
+```bash
+vault status
+```
+
 
 # 진행상황
 - 다른 서비스들처럼 template/<service명>/에 docker-compose.yml 방식으로 설정
